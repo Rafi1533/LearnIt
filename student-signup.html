@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Sign Up - LearnIT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e1b4b, #0d1b2a, #9c27b0);
+            color: #e0e7ff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Subtle Background Animation */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(123, 31, 162, 0.2), transparent);
+            opacity: 0.4;
+            animation: pulse 15s infinite ease-in-out;
+            z-index: -1;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+        }
+
+        /* Glass Effect */
+        .glass {
+            background: rgba(30, 27, 75, 0.2);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+        }
+
+        /* Navigation Bar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #6a1b9a, #ec407a);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 10px rgba(123, 31, 162, 0.4);
+        }
+
+        nav.scrolled {
+            background: linear-gradient(135deg, rgba(106, 27, 154, 0.95), rgba(236, 64, 122, 0.95));
+            box-shadow: 0 4px 15px rgba(123, 31, 162, 0.6);
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .menu li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: background 0.3s ease, transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #ec407a, #ffffff);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .menu li a:hover::before {
+            transform: scaleX(1);
+        }
+
+        .menu li a:hover {
+            background: rgba(236, 64, 122, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* Sign Up Form Section */
+        .signup-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 5rem 2rem; /* Adjusted to start below nav bar */
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .signup-form {
+            max-width: 400px;
+            width: 100%;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: #ffffff6d;
+        }
+
+        .signup-form:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(123, 31, 162, 0.4);
+        }
+
+        .signup-form h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative; /* For validation feedback positioning */
+        }
+
+        .form-group label {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #000000;
+            display: block;
+            margin-bottom: 0.5rem;
+            text-align: left;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #000000;
+            font-size: 1rem;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-group select {
+            background: rgba(13, 27, 42, 0.9) url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bbdefb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") no-repeat right 0.75rem center;
+            background-size: 1rem;
+            appearance: none;
+        }
+
+        .form-group select option {
+            background: rgba(13, 27, 42, 0.9); /* Dark background for dropdown options */
+            color: #000000; /* Light text for high contrast */
+            padding: 0.5rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 8px rgba(123, 31, 162, 0.5);
+            outline: none;
+        }
+
+        .form-group input::placeholder,
+        .form-group select:invalid {
+            color: #000000;
+        }
+
+        .form-group button {
+            width: 100%;
+            padding: 0.75rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #7b1fa2, #d81b60);
+            color: #ffffff;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-group button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.4s ease;
+        }
+
+        .form-group button:hover::before {
+            left: 100%;
+        }
+
+        .form-group button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(123, 31, 162, 0.4);
+        }
+
+        /* Validation Feedback */
+        .validation-feedback {
+            font-size: 0.85rem;
+            color: #e0e7ff;
+            margin-top: 0.25rem;
+            text-align: left;
+            display: none; /* Hidden by default */
+        }
+
+        .validation-feedback.error {
+            color: #9b0000;
+            display: block;
+        }
+
+        .validation-feedback.valid {
+            color: #008236;
+            display: block;
+        }
+
+        .validation-feedback.weak {
+            color: #e98306;
+            display: block;
+        }
+
+        .validation-feedback.strong {
+            color: #009f42;
+            display: block;
+        }
+
+        /* Background Video */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            z-index: -2; /* Behind body::before */
+            opacity: 1;
+        }
+
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background: rgba(234, 179, 0, 0.162);
+            z-index: -1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .signup-container {
+                padding: 4.5rem 1.5rem; /* Adjusted for smaller screens */
+            }
+
+            .signup-form {
+                max-width: 90%;
+                padding: 1.5rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .menu {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.25rem;
+            }
+
+            .menu li a {
+                font-size: 0.9rem;
+                padding: 0.5rem;
+            }
+
+            .signup-form h2 {
+                font-size: 1.5rem;
+            }
+
+            .form-group label {
+                font-size: 0.9rem;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group button {
+                font-size: 0.9rem;
+            }
+
+            .validation-feedback {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <video autoplay muted loop class="video-background">
+        <source src="signupbg.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <header>
+        <nav>
+            <div class="logo">LearnIT</div>
+            <ul class="menu">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="student-login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Student Sign Up Form -->
+    <section class="signup-container">
+        <div class="signup-form glass">
+            <h2>Student Sign Up</h2>
+            <form action="student-signup-backend.php" method="POST">
+                <div class="form-group">
+                    <label for="first_name">First Name</label>
+                    <input type="text" id="first_name" name="first_name" placeholder="Enter your first name" required>
+                    <div class="validation-feedback" id="firstNameFeedback"></div>
+                </div>
+                <div class="form-group">
+                    <label for="last_name">Last Name</label>
+                    <input type="text" id="last_name" name="last_name" placeholder="Enter your last name" required>
+                    <div class="validation-feedback" id="lastNameFeedback"></div>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    <div class="validation-feedback" id="emailFeedback"></div>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                    <div class="validation-feedback" id="phoneFeedback"></div>
+                </div>
+                <div class="form-group">
+                    <label for="school">School</label>
+                    <input type="text" id="school" name="school" placeholder="Enter your school name" required>
+                    <div class="validation-feedback" id="schoolFeedback"></div>
+                </div>
+                <div class="form-group">
+                    <label for="class">Class</label>
+                    <select id="class" name="class" required>
+                        <option value="" disabled selected>Select Class</option>
+                        <option value="1">Class 1</option>
+                        <option value="2">Class 2</option>
+                        <option value="3">Class 3</option>
+                        <option value="4">Class 4</option>
+                        <option value="5">Class 5</option>
+                    </select>
+                    <div class="validation-feedback" id="classFeedback"></div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    <div class="validation-feedback" id="passwordFeedback"></div>
+                </div>
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm your password" required>
+                    <div class="validation-feedback" id="confirmPasswordFeedback"></div>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn">Sign Up</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            nav.classList.toggle('scrolled', window.scrollY > 0);
+        });
+
+        // Client-side form validation
+        const emailInput = document.getElementById('email');
+        const phoneInput = document.getElementById('phone');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirm_password');
+
+        const emailFeedback = document.getElementById('emailFeedback');
+        const phoneFeedback = document.getElementById('phoneFeedback');
+        const passwordFeedback = document.getElementById('passwordFeedback');
+        const confirmPasswordFeedback = document.getElementById('confirmPasswordFeedback');
+
+        // Email validation: lowercase and must contain @
+        emailInput.addEventListener('input', () => {
+            const email = emailInput.value;
+            const emailRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+            if (!emailRegex.test(email)) {
+                emailFeedback.textContent = 'Email must be lowercase and contain @';
+                emailFeedback.className = 'validation-feedback error';
+            } else {
+                emailFeedback.textContent = 'Valid email';
+                emailFeedback.className = 'validation-feedback valid';
+            }
+        });
+
+        // Phone validation: exactly 11 digits
+        phoneInput.addEventListener('input', () => {
+            const phone = phoneInput.value;
+            const phoneRegex = /^\d{11}$/;
+            if (!phoneRegex.test(phone)) {
+                phoneFeedback.textContent = 'Phone number must be exactly 11 digits';
+                phoneFeedback.className = 'validation-feedback error';
+            } else {
+                phoneFeedback.textContent = 'Valid phone number';
+                phoneFeedback.className = 'validation-feedback valid';
+            }
+        });
+
+        // Password validation: minimum 6 characters with strength feedback
+        passwordInput.addEventListener('input', () => {
+            const password = passwordInput.value;
+            if (password.length < 6) {
+                passwordFeedback.textContent = 'Password must be at least 6 characters';
+                passwordFeedback.className = 'validation-feedback error';
+            } else if (password.length >= 6 && password.length <= 8) {
+                passwordFeedback.textContent = 'Weak password';
+                passwordFeedback.className = 'validation-feedback weak';
+            } else {
+                passwordFeedback.textContent = 'Strong password';
+                passwordFeedback.className = 'validation-feedback strong';
+            }
+        });
+
+        // Confirm password validation
+        confirmPasswordInput.addEventListener('input', () => {
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+            if (password !== confirmPassword) {
+                confirmPasswordFeedback.textContent = 'Passwords do not match';
+                confirmPasswordFeedback.className = 'validation-feedback error';
+            } else {
+                confirmPasswordFeedback.textContent = 'Passwords match';
+                confirmPasswordFeedback.className = 'validation-feedback valid';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background: #9500ff;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin-right: 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ffcc00;
+}
+
+/* Sign Up Page Styles */
+.signup-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(45deg, #6a11cb, #2575fc);
+}
+
+.signup-options {
+    display: flex;
+    justify-content: space-around;
+    width: 80%;
+    gap: 30px;
+}
+
+.signup-card {
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    width: 250px;
+    height: 300px;
+}
+
+.signup-card h2 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.signup-card p {
+    color: #777;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.signup-card .btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #6a11cb;
+    color: white;
+    font-size: 1rem;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.signup-card .btn:hover {
+    background-color: #2575fc;
+    color: #fff;
+}
+
+.signup-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .signup-options {
+        flex-direction: column;
+    }
+
+    .signup-card {
+        width: 80%;
+        margin-bottom: 20px;
+    }
+}

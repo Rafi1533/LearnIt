@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LearnIt BhapaPitha</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a2d9d5a64b.js" crossorigin="anonymous"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      padding-top: 90px; /* Increased for navbar */
+      overflow-x: hidden;
+      background: linear-gradient(135deg, rgba(224, 231, 255, 0.8), rgba(249, 250, 251, 0.8)); /* Blue gradient overlay */
+      display: flex;
+      color: #1e293b;
+    }
+
+    /* Background Video */
+    video#bgVideo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      opacity: 1; /* Subtle visibility */
+    }
+
+    /* Navbar Styling */
+    .navbar {
+      width: 100%;
+      background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+      padding: 16px 24px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .navbar a {
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      transition: background 0.3s ease, color 0.3s ease;
+      z-index: 1010;
+    }
+
+    .navbar a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #f0f6ff;
+    }
+
+    /* Sidebar Styling */
+    .sidebar {
+      width: 260px;
+      background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+      border-right: 1px solid rgba(0, 84, 186, 0.3);
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      box-shadow: 2px 0 12px rgba(0, 0, 0, 0.05);
+      border-radius: 0 12px 12px 0;
+      backdrop-filter: blur(8px);
+      z-index: 900;
+    }
+
+    .sidebar h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      z-index: 910;
+    }
+
+    .sidebar button,
+    .sidebar .chat-item {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(106, 209, 223, 0.708);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: #1e293b;
+      transition: background 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      z-index: 920;
+    }
+
+    .sidebar button:hover,
+    .sidebar .chat-item:hover {
+      background: #dbeafe;
+      border-color: #3b82f6;
+    }
+
+    /* Chat Container */
+    .chat-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #2322224f, #f1f5f911);
+      border-radius: 12px;
+      margin: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(203, 213, 225, 0.3);
+      z-index: 800;
+    }
+
+    .chat-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid rgba(203, 213, 225, 0.3);
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #d08e00;
+      background: rgba(255, 255, 255, 0.9);
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      z-index: 810;
+    }
+
+    .chat-box {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 820;
+    }
+
+    .message {
+      max-width: 70%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      transition: background 0.3s ease;
+      backdrop-filter: blur(4px);
+      z-index: 830;
+    }
+
+    .message:hover {
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #3b82f6, #1e40af);
+      color: #ffffff;
+      border-top-right-radius: 4px;
+    }
+
+    .bot {
+      align-self: flex-start;
+      background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+      color: #1e3a8a;
+      border-top-left-radius: 4px;
+    }
+
+    .loading {
+      font-style: italic;
+      color: #64748b;
+      opacity: 0.7;
+      transition: opacity 0.3s ease;
+    }
+
+    .loading:hover {
+      opacity: 1;
+    }
+
+    /* Chat Input */
+    .chat-input {
+      padding: 16px 24px;
+      border-top: 1px solid rgba(203, 213, 225, 0.3);
+      display: flex;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+      backdrop-filter: blur(8px);
+      z-index: 840;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1px solid rgba(106, 208, 243, 0.68);
+      border-radius: 10px;
+      outline: none;
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.8);
+      transition: border-color 0.3s ease;
+      z-index: 850;
+    }
+
+    .chat-input input:focus {
+      border-color: #3b82f6;
+      background: rgba(255, 255, 255, 1);
+    }
+
+    .chat-input button {
+      background: linear-gradient(135deg, #1e40af, #3b82f6);
+      color: #ffffff;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.3s ease;
+      backdrop-filter: blur(4px);
+      z-index: 860;
+    }
+
+    .chat-input button:hover {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    }
+
+    .chat-input button i {
+      font-size: 1rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+        padding-top: 120px;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(203, 213, 225, 0.3);
+        border-radius: 0;
+        padding: 16px;
+      }
+
+      .chat-container {
+        margin: 16px;
+        border-radius: 8px;
+      }
+
+      .navbar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px;
+      }
+
+      .navbar a {
+        margin: 4px 0;
+        padding: 8px 14px;
+      }
+
+      .chat-box {
+        padding: 16px;
+        gap: 16px;
+      }
+
+      .chat-input {
+        padding: 12px 16px;
+        gap: 12px;
+      }
+
+      .message {
+        max-width: 85%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Video -->
+  <video id="bgVideo" autoplay loop muted playsinline>
+    <source src="bgbgbgbg.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <a href="student-dashboard.php">Home</a>
+    <a href="stdlogout.php">Logout</a>
+  </div>
+
+  <div class="sidebar">
+    <h2><i class="fas fa-comments"></i>Chats</h2>
+    <button onclick="startNewChat()"><i class="fas fa-plus"></i> New Chat</button>
+    <div class="chat-history" id="chatHistory"></div>
+  </div>
+
+  <div class="chat-container">
+    <div class="chat-header">Chat with BhapaPitha</div>
+    <div class="chat-box" id="chatBox"></div>
+    <div class="chat-input">
+      <input type="text" id="messageInput" placeholder="Type your message..." onkeydown="handleKeyPress(event)">
+      <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <script>
+    let currentChatId = null;
+
+    // Load the chat history when the student enters the chatbot
+    window.onload = function() {
+      loadChatHistory();
+    };
+
+    // Fetch and display the chat history
+    function loadChatHistory() {
+      fetch('load_chat_history.php')
+        .then(res => res.json())
+        .then(chats => {
+          const chatHistory = document.getElementById('chatHistory');
+          chatHistory.innerHTML = '';
+
+          chats.forEach(chat => {
+            const chatItem = document.createElement('div');
+            chatItem.className = 'chat-item';
+
+            // Trim title to 3 words + ellipsis
+            const titleWords = chat.title.trim().split(/\s+/).slice(0, 3).join(' ');
+            const formattedTitle = titleWords + (chat.title.trim().split(/\s+/).length > 3 ? '...' : '');
+
+            chatItem.textContent = formattedTitle;
+            chatItem.onclick = () => loadChat(chat.chat_id);
+            chatHistory.appendChild(chatItem);
+          });
+        })
+        .catch(err => {
+          console.error('Error loading chat history:', err);
+        });
+    }
+
+    // Load a specific chat by chatId
+    function loadChat(chatId) {
+      fetch(`load_chat.php?chat_id=${chatId}`)
+        .then(res => res.json())
+        .then(data => {
+          currentChatId = chatId;
+          const chatBox = document.getElementById('chatBox');
+          chatBox.innerHTML = '';  // Clear previous messages
+          
+          data.forEach(entry => {
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user';
+            userMessage.textContent = entry.user_message;
+            chatBox.appendChild(userMessage);
+
+            const botReply = document.createElement('div');
+            botReply.className = 'message bot';
+            botReply.textContent = entry.bot_response;
+            chatBox.appendChild(botReply);
+          });
+          chatBox.scrollTop = chatBox.scrollHeight;
+        })
+        .catch(err => {
+          console.error('Error loading chat:', err);
+        });
+    }
+
+    // Start a new chat
+    function startNewChat() {
+      currentChatId = Date.now();
+      document.getElementById('chatBox').innerHTML = '';
+      const chatHistory = document.getElementById('chatHistory');
+      const chatItem = document.createElement('div');
+      chatItem.className = 'chat-item';
+      chatItem.textContent = `Chat ${new Date(currentChatId).toLocaleTimeString()}`;
+      chatItem.onclick = () => loadChat(currentChatId);
+      chatHistory.prepend(chatItem);
+    }
+
+    // Send message function
+    async function sendMessage() {
+      const input = document.getElementById('messageInput');
+      const chatBox = document.getElementById('chatBox');
+      const message = input.value.trim();
+      if (!message) return;
+
+      const userMessage = document.createElement('div');
+      userMessage.className = 'message user';
+      userMessage.textContent = message;
+      chatBox.appendChild(userMessage);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      input.value = '';
+
+      const loadingMessage = document.createElement('div');
+      loadingMessage.className = 'message bot loading';
+      loadingMessage.textContent = 'Bot is typing...';
+      chatBox.appendChild(loadingMessage);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      try {
+        const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Authorization": "Bearer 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",
+            "HTTP-Referer": "https://learnit.example.com",
+            "X-Title": "LearnIt Chatbot",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            "model": "deepseek/deepseek-chat-v3-0324:free",
+            "messages": [
+              {
+                "role": "user",
+                "content": message
+              }
+            ]
+          })
+        });
+
+        const data = await response.json();
+        const reply = data.choices[0].message.content;
+
+        loadingMessage.classList.remove('loading');
+        loadingMessage.textContent = reply;
+
+        fetch('save_chat.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ user_message: message, bot_response: reply, chat_id: currentChatId })
+        });
+      } catch (error) {
+        loadingMessage.classList.remove('loading');
+        loadingMessage.textContent = 'Sorry, there was an error processing your request.';
+      }
+
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function handleKeyPress(event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        sendMessage();
+      }
+    }
+  </script>
+</body>
+</html>

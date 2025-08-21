@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - LearnIT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e1b4b, #0d1b2a, #9c27b0);
+            color: #e0e7ff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Subtle Background Animation */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(123, 31, 162, 0.2), transparent);
+            opacity: 0.4;
+            animation: pulse 15s infinite ease-in-out;
+            z-index: -1;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+        }
+
+        /* Background Video */
+        .bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .bg-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 1; /* Slightly reduced opacity for contrast */
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(13, 27, 42, 0); /* Darker overlay for readability */
+            z-index: -1;
+        }
+
+        /* Glass Effect */
+        .glass {
+            background: rgba(30, 27, 75, 0.2);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+        }
+
+        /* Navigation Bar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #6a1b9a, #ec407a);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 10px rgba(123, 31, 162, 0.4);
+        }
+
+        nav.scrolled {
+            background: linear-gradient(135deg, rgba(106, 27, 154, 0.95), rgba(236, 64, 122, 0.95));
+            box-shadow: 0 4px 15px rgba(123, 31, 162, 0.6);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.1);
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .menu li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: background 0.3s ease, transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #ec407a, #ffffff);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .menu li a:hover::before {
+            transform: scaleX(1);
+        }
+
+        .menu li a:hover {
+            background: rgba(236, 64, 122, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* Sign In Section */
+        .signup-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 5rem 2rem; /* Start below nav bar */
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .signup-slider {
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .slider-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .slider-tab {
+            background: rgba(13, 27, 42, 0.9); /* Dark background for visibility */
+            color: #e0e7ff;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+        }
+
+        .slider-tab.active {
+            background: linear-gradient(135deg, #7b1fa2, #d81b60); /* Platform gradient */
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        .slider-tab:hover {
+            background: linear-gradient(135deg, #7b1fa2, #d81b60);
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        .signup-card {
+            background: rgba(255, 255, 255, 0.132); /* Dark background for readability */
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .signup-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(123, 31, 162, 0.4);
+        }
+
+        .signup-card h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 1rem;
+        }
+
+        .signup-card p {
+            font-size: 0.9rem;
+            color: #000000; /* Light text for contrast */
+            margin-bottom: 1.5rem;
+        }
+
+        .signup-card .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #7b1fa2, #d81b60);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .signup-card .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.4s ease;
+        }
+
+        .signup-card .btn:hover::before {
+            left: 100%;
+        }
+
+        .signup-card .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(123, 31, 162, 0.4);
+        }
+
+        .slider-content > div {
+            display: none;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        .slider-content > div.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1e1b4b, #0d1b2a);
+            color: #e0e7ff;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            font-size: 0.875rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer a {
+            color: #ec407a;
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #ffffff;
+        }
+
+        footer .footer-links {
+            margin-bottom: 0.75rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .signup-container {
+                padding: 4.5rem 1.5rem;
+            }
+
+            .signup-slider {
+                max-width: 90%;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .menu {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.25rem;
+            }
+
+            .logo-img {
+                width: 32px;
+                height: 32px;
+            }
+
+            .menu li a {
+                font-size: 0.9rem;
+                padding: 0.5rem;
+            }
+
+            .signup-card h2 {
+                font-size: 1.25rem;
+            }
+
+            .signup-card p,
+            .signup-card .btn {
+                font-size: 0.9rem;
+            }
+
+            .slider-tab {
+                font-size: 0.9rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-video">
+        <video autoplay loop muted playsinline>
+            <source src="backround.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="bg-overlay"></div>
+
+    <!-- Navigation Menu Bar -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="logo.png" alt="LearnIT Logo" class="logo-img">
+                LearnIT
+            </div>
+            <ul class="menu">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="#">Courses</a></li>
+                <li><a href="#">Contacts</a></li>
+                <li><a href="#">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Sign In Section with Slider -->
+    <section class="signup-container">
+        <div class="signup-slider">
+            <div class="slider-tabs">
+                <div class="slider-tab active" onclick="showLogin('admin')">Admin</div>
+                <div class="slider-tab" onclick="showLogin('student')">Student</div>
+            </div>
+            <div class="slider-content">
+                <div class="signup-card active" id="admin-login">
+                    <h2>Admin Sign In</h2>
+                    <p>Manage the platform, courses, and user content.</p>
+                    <a href="admin_login.php" class="btn">Sign In</a>
+                </div>
+                <div class="signup-card" id="student-login">
+                    <h2>Student Sign In</h2>
+                    <p>Join the platform and start learning with personalized courses.</p>
+                    <a href="student-login.html" class="btn">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <p>&copy; 2025 LearnIT. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function showLogin(type) {
+            const adminLogin = document.getElementById('admin-login');
+            const studentLogin = document.getElementById('student-login');
+            const tabs = document.querySelectorAll('.slider-tab');
+
+            if (type === 'admin') {
+                adminLogin.classList.add('active');
+                studentLogin.classList.remove('active');
+                tabs[0].classList.add('active');
+                tabs[1].classList.remove('active');
+            } else {
+                studentLogin.classList.add('active');
+                adminLogin.classList.remove('active');
+                tabs[1].classList.add('active');
+                tabs[0].classList.remove('active');
+            }
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            nav.classList.toggle('scrolled', window.scrollY > 0);
+        });
+    </script>
+</body>
+</html>

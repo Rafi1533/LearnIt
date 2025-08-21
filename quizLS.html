@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Learning Quiz for Kids</title>
+    <style>
+    body {
+        font-family: 'Arial', sans-serif;
+        margin: 0;
+        padding: 20px;
+        color: #fff;
+        box-sizing: border-box;
+        min-height: 100vh;
+        background: #000;
+        overflow-y: auto;
+    }
+
+    /* Background Video */
+    video {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+        filter: brightness(1) contrast(1.2);
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+        background: linear-gradient(135deg, rgba(106, 27, 154, 0.8), rgba(236, 64, 122, 0.8));
+        padding: 10px 20px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 10;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .navbar-logo {
+        display: flex;
+        align-items: center;
+        position: absolute;
+        left: 20px;
+    }
+
+    .navbar-logo img {
+        width: 36px;
+        height: 36px;
+        margin-right: 8px;
+        transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .navbar-logo img:hover {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 8px rgba(138, 43, 226, 0.8));
+    }
+
+    .navbar-logo h1 {
+        font-size: 1.4rem;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 400;
+        text-shadow: 0 0 8px rgba(138, 43, 226, 0.6);
+    }
+
+    .navbar-links {
+        display: flex;
+        justify-content: center;
+    }
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        padding: 8px 16px;
+        margin: 0 12px;
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .navbar a:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+    }
+
+    .navbar a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -2px;
+        left: 0;
+        background-color: #ec407a;
+        transition: width 0.3s ease;
+    }
+
+    .navbar a:hover::after {
+        width: 100%;
+    }
+
+    .quiz-container {
+        max-width: 600px;
+        margin: 80px auto 20px;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: box-shadow 0.3s ease;
+    }
+
+    .quiz-container:hover {
+        box-shadow: 0 6px 16px rgba(138, 43, 226, 0.5);
+    }
+
+    .quiz-container h1 {
+        font-size: 1.8rem;
+        color: #000;
+        margin-bottom: 20px;
+        font-weight: 400;
+        letter-spacing: 1px;
+    }
+
+    .question {
+        margin-bottom: 15px;
+        padding: 12px;
+        border: 1px solid rgba(138, 43, 226, 0.5);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.783);
+        position: relative;
+        overflow: hidden; /* Ensure pseudo-element stays within bounds */
+        transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .question:hover {
+        border-color: #ec407a;
+        background: rgba(255, 255, 255, 0.537);
+        box-shadow: 0 2px 8px rgba(138, 43, 226, 0.3);
+        transform: translateY(-3px); /* Lift effect on hover */
+    }
+
+    .question::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(138, 43, 226, 0.2), transparent);
+        transition: left 0.5s ease;
+        z-index: -1;
+    }
+
+    .question:hover::before {
+        left: 100%; /* Sweeping light effect on hover */
+    }
+
+    .question p {
+        font-size: 1rem;
+        font-weight: 400;
+        color: #000;
+        margin-bottom: 8px;
+    }
+
+    label {
+        display: block;
+        font-size: 0.9rem;
+        margin: 6px 0;
+        color: #000;
+        font-weight: 400;
+        transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    label:hover {
+        color: #ec407a;
+        transform: translateX(3px);
+    }
+
+    input[type="radio"] {
+        margin-right: 8px;
+        cursor: pointer;
+        transform: scale(1.1);
+        accent-color: #8b008b;
+        transition: transform 0.2s ease;
+    }
+
+    input[type="radio"]:hover {
+        transform: scale(1.2);
+    }
+
+    .submit-btn {
+        background: linear-gradient(90deg, #8b008b, #b22222);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 400;
+        cursor: pointer;
+        border: none;
+        transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .submit-btn:hover {
+        background: linear-gradient(90deg, #b22222, #8b008b);
+        transform: translateY(-2px);
+        box-shadow: 0 0 12px rgba(138, 43, 226, 0.6);
+    }
+
+    .submit-btn:active {
+        transform: translateY(1px);
+        box-shadow: none;
+    }
+
+    .error-message {
+        margin-top: 20px;
+        font-size: 1rem;
+        font-weight: 400;
+        color: #ff4d4d; /* Red for error */
+        text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        display: none;
+        text-align: center;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+        body {
+            padding: 15px;
+        }
+
+        .quiz-container {
+            width: 100%;
+            padding: 15px;
+            margin-top: 70px;
+        }
+
+        .question p {
+            font-size: 0.9rem;
+        }
+
+        .submit-btn {
+            font-size: 0.9rem;
+            padding: 8px 18px;
+        }
+
+        .navbar {
+            font-size: 0.9rem;
+            padding: 8px 15px;
+        }
+
+        .navbar-logo img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .navbar-logo h1 {
+            font-size: 1.2rem;
+        }
+
+        .navbar a {
+            padding: 6px 10px;
+            margin: 0 8px;
+        }
+
+        .error-message {
+            font-size: 0.9rem;
+        }
+    }
+    </style>
+</head>
+<body>
+    <!-- Background Video -->
+    <video autoplay muted loop>
+        <source src="bgbg.mp4" type="video/mp4">
+    </video>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <div class="navbar-logo">
+            <img src="logo.png" alt="LearnIt Logo">
+            <h1>LearnIt</h1>
+        </div>
+        <div class="navbar-links">
+            <a href="student-dashboard.php">Dashboard</a>
+            <a href="contents.php">Contents</a>
+            <a href="stdlogout.php">Logout</a>
+        </div>
+    </div>
+
+    <div class="quiz-container">
+        <h1>Let's Find Your Learning Style.</h1>
+        <form action="quiz_result.php" method="POST" id="quizForm">
+            <div class="question">
+                <p>1. Do you like listening to stories? (তুমি কি গল্প শুনতে ভালোবাসো?)</p>
+                <label><input type="radio" name="linguistic1" value="yes"> Yes (হ্যাঁ)</label>
+                <label><input type="radio" name="linguistic1" value="no"> No (না)</label>
+            </div>
+
+            <div class="question">
+                <p>2. Do you like telling stories to others? (তুমি কি অন্যদের গল্প বলতে ভালোবাসো?)</p>
+                <label><input type="radio" name="linguistic2" value="yes"> Yes (হ্যাঁ)</label>
+                <label><input type="radio" name="linguistic2" value="no"> No (না)</label>
+            </div>
+
+            <!-- Logical-Mathematical Intelligence -->
+            <div class="question">
+                <p>3. Do you enjoy solving puzzles? (তুমি কি ধাঁধা মেলাতে ভালোবাসো?)</p>
+                <label><input type="radio" name="logical1" value="yes"> Yes (হ্যাঁ)</label>
+                <label><input type="radio" name="logical1" value="no"> No (না)</label>
+            </div>
+
+            <div class="question">
+                <p>4. Do you like counting things around you? (তুমি কি চারপাশের জিনিস গুনতে ভালোবাসো?)</p>
+                <label><input type="radio" name="logical2" value="yes"> Yes (হ্যাঁ)</label>
+                <label><input type="radio" name="logical2" value="no"> No (না)</label>
+            </div>
+
+            <!-- Spatial Intelligence -->
+            <div class="question">
+                <p>5. Do you like drawing pictures? (তুমি কি ছবি আঁকতে ভালোবাসো?)</p>
+                <label><input type="radio" name="spatial1" value="yes"> Yes (হ্যাঁ)</label>
+                <label><input type="radio" name="spatial1" value="no"> No (না)</label>
+            </div>
+
+            <div class="question">
+                <p>6. Do you enjoy looking at maps or pictures? (তুমি কি মানচিত্র বা ছবি দেখতে পছন্দ করো?)</p>
+                <label><input type="radio" name="spatial2" value="yes"> Yes (হ্যাঁ)</label>
+                <label><input type="radio" name="spatial2" value="no"> No (না)</label>
+            </div>
+
+            <!-- Musical Intelligence -->
+            <div class="question">
+                <p>7. Do you enjoy singing? (তুমি কি গান গাইতে ভালোবাসো?)</p>
+                <label><input type="radio" name="musical1" value="yes"> Yes (হ্যাঁ)</label>
+                <label><input type="radio" name="musical1" value="no"> No (না)</label>
+            </div>
+
+            <div class="question">
+                <p>8. Do you like playing musical instruments? (তুমি কি বাজনা বাজাতে ভালোবাসো?)</p>
+                <label><input type="radio" name="musical2" value="yes"> Yes (হ্যাঁ)</label>
+                <label><input type="radio" name="musical2" value="no"> No (না)</label>
+            </div>
+
+            <!-- Bodily-Kinesthetic Intelligence -->
+            <div class="question">
+                <p>9. Do you like running and playing outside? (তুমি কি বাইরে দৌড়াতে ও খেলতে ভালোবাসো?)</p>
+                <label><input type="radio" name="bodily1" value="yes"> Yes (হ্যাঁ)</label>
+                <label><input type="radio" name="bodily1" value="no"> No (না)</label>
+            </div>
+
+            <div class="question">
+                <p>10. Do you learn better by doing things yourself? (তুমি কি নিজে কিছু করে শিখতে ভালোবাসো?)</p>
+                <label><input type="radio" name="bodily2" value="yes"> Yes (হ্যাঁ)</label>
+                <label><input type="radio" name="bodily2" value="no"> No (না)</label>
+            </div>
+
+            <!-- Interpersonal Intelligence -->
+            <div class="question">
+                <p>11. Do you like playing with friends? (তুমি কি বন্ধুদের সঙ্গে খেলতে ভালোবাসো?)</p>
+                <label><input type="radio" name="interpersonal1" value="yes"> Yes (হ্যাঁ)</label>
+                <label><input type="radio" name="interpersonal1" value="no"> No (না)</label>
+            </div>
+
+            <div class="question">
+                <p>12. Do you like helping your friends? (তুমি কি তোমার বন্ধুদের সাহায্য করতে ভালোবাসো?)</p>
+                <label><input type="radio" name="interpersonal2" value="yes"> Yes (হ্যাঁ)</label>
+                <label><input type="radio" name="interpersonal2" value="no"> No (না)</label>
+            </div>
+
+            <!-- Intrapersonal Intelligence -->
+            <div class="question">
+                <p>13. Do you like thinking about your feelings? (তুমি কি তোমার অনুভূতি নিয়ে ভাবতে ভালোবাসো?)</p>
+                <label><input type="radio" name="intrapersonal1" value="yes"> Yes (হ্যাঁ)</label>
+                <label><input type="radio" name="intrapersonal1" value="no"> No (না)</label>
+            </div>
+
+            <div class="question">
+                <p>14. Do you like spending quiet time alone? (তুমি কি একা চুপচাপ সময় কাটাতে ভালোবাসো?)</p>
+                <label><input type="radio" name="intrapersonal2" value="yes"> Yes (হ্যাঁ)</label>
+                <label><input type="radio" name="intrapersonal2" value="no"> No (না)</label>
+            </div>
+
+            <!-- Naturalistic Intelligence -->
+            <div class="question">
+                <p>15. Do you like watching birds and animals? (তুমি কি পাখি ও প্রাণীদের দেখতে ভালোবাসো?)</p>
+                <label><input type="radio" name="naturalistic1" value="yes"> Yes (হ্যাঁ)</label>
+                <label><input type="radio" name="naturalistic1" value="no"> No (না)</label>
+            </div>
+
+            <div class="question">
+                <p>16. Do you like taking care of plants or pets? (তুমি কি গাছপালা বা পোষা প্রাণীর যত্ন নিতে ভালোবাসো?)</p>
+                <label><input type="radio" name="naturalistic2" value="yes"> Yes (হ্যাঁ)</label>
+                <label><input type="radio" name="naturalistic2" value="no"> No (না)</label>
+            </div>
+
+            <!-- Existential Intelligence -->
+            <div class="question">
+                <p>17. Do you wonder about the stars and the sky? (তুমি কি তারা ও আকাশ নিয়ে ভাবতে ভালোবাসো?)</p>
+                <label><input type="radio" name="existential1" value="yes"> Yes (হ্যাঁ)</label>
+                <label><input type="radio" name="existential1" value="no"> No (না)</label>
+            </div>
+
+            <div class="question">
+                <p>18. Do you like asking big questions like “Why are we here?” (তুমি কি বড় প্রশ্ন করতে ভালোবাসো, যেমন ‘আমরা এখানে কেন?’)</p>
+                <label><input type="radio" name="existential2" value="yes"> Yes (হ্যাঁ)</label>
+                <label><input type="radio" name="existential2" value="no"> No (না)</label>
+            </div>
+
+            <!-- Error Message -->
+            <div class="error-message" id="errorMessage">Please answer all questions before submitting.</div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('quizForm').addEventListener('submit', function(event) {
+            const questions = [
+                'linguistic1', 'linguistic2', 'logical1', 'logical2', 'spatial1', 'spatial2',
+                'musical1', 'musical2', 'bodily1', 'bodily2', 'interpersonal1', 'interpersonal2',
+                'intrapersonal1', 'intrapersonal2', 'naturalistic1', 'naturalistic2',
+                'existential1', 'existential2'
+            ];
+            let allAnswered = true;
+
+            questions.forEach(name => {
+                const radios = document.getElementsByName(name);
+                const isChecked = Array.from(radios).some(radio => radio.checked);
+                if (!isChecked) {
+                    allAnswered = false;
+                }
+            });
+
+            if (!allAnswered) {
+                event.preventDefault();
+                document.getElementById('errorMessage').style.display = 'block';
+            } else {
+                document.getElementById('errorMessage').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

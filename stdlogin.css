@@ -1,0 +1,169 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: #e0f7fa;
+    display: flex;
+    flex-direction: column; /* Ensure header stays at the top */
+    justify-content: flex-start;
+    align-items: center;
+    height: 100vh;
+    color: #333;
+}
+
+/* Header Styling */
+header {
+    width: 100%;
+    background: #6a11cb;
+    color: white;
+    padding: 20px 0;  /* Adjusted for a more compact header */
+    text-align: center;
+    position: relative;  /* Make sure the header stays at the top */
+    z-index: 1;  /* Ensure it's above other content */
+}
+
+header .logo {
+    font-size: 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+/* Navigation Menu */
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+}
+
+nav ul li {
+    margin-right: 30px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ffcc00;
+}
+
+/* Login Form Container */
+.login-container {
+    width: 100%;
+    height: calc(100vh - 80px); /* Adjust height to avoid overlap with header */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    padding-top: 80px; /* Ensure no overlap with header */
+}
+
+/* Form Styling */
+.login-form {
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.login-form h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #555;
+    display: block;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-top: 8px;
+    font-size: 16px;
+    color: #333;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #2575fc;
+    box-shadow: 0 0 5px rgba(37, 117, 252, 0.5);
+}
+
+.btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #2575fc;
+    color: white;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background-color: #6a11cb;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.form-group a {
+    text-decoration: none;
+    color: #2575fc;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.form-group a:hover {
+    color: #6a11cb;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .login-form {
+        width: 80%;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

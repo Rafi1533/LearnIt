@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Styles Content</title>
+    <style>
+        /* Google Font */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        /* General Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: #fff;
+            text-align: center;
+        }
+
+        /* Navigation Menu */
+        .menu-bar {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-bar a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 10px 20px;
+            transition: 0.3s;
+        }
+
+        .menu-bar a:hover {
+            color: #ffcc00;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.7);
+        }
+
+        header {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            font-size: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .learning-style {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .learning-style:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.5);
+        }
+
+        footer {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="menu-bar">
+        <a href="student-dashboard.php">Dashboard</a>
+        <a href="home.html">Home</a>
+        <a href="#">Contacts</a>
+        <a href="stdlogout.php">Logout</a>
+    </nav>
+    
+    <header>
+        <h1>Explore The Contents</h1>
+        <p>Find content tailored to your preferred way of learning.</p>
+    </header>
+    
+    <main>
+        <section class="learning-style visual-spatial">
+            <h2>Visual-Spatial Learners 🎨</h2>
+            <p>Think in images, visualize concepts, and excel in artistic expression.</p>
+        </section>
+        
+        <section class="learning-style verbal-linguistic">
+            <h2>Verbal-Linguistic Learners 🗣️</h2>
+            <p>Excel in reading, writing, and verbal communication.</p>
+        </section>
+        
+        <section class="learning-style musical-rhythmic">
+            <h2>Musical-Rhythmic Learners 🎵</h2>
+            <p>Learn best through rhythm, music, and sound patterns.</p>
+        </section>
+        
+        <section class="learning-style logical-mathematical">
+            <h2>Logical-Mathematical Learners 🔢</h2>
+            <p>Prefer logical reasoning, patterns, and problem-solving.</p>
+        </section>
+        
+        <section class="learning-style interpersonal">
+            <h2>Interpersonal Learners 👥</h2>
+            <p>Thrive in group discussions, teamwork, and collaboration.</p>
+        </section>
+        
+        <section class="learning-style intrapersonal">
+            <h2>Intrapersonal Learners 🧠</h2>
+            <p>Prefer deep thinking, self-reflection, and introspective learning.</p>
+        </section>
+        
+        <section class="learning-style naturalistic">
+            <h2>Naturalistic Learners 🌿</h2>
+            <p>Learn best through nature, patterns, and the environment.</p>
+        </section>
+        
+        <section class="learning-style bodily-kinesthetic">
+            <h2>Bodily-Kinesthetic Learners 🏃</h2>
+            <p>Learn by doing, hands-on activities, and movement.</p>
+        </section>
+    </main>
+    
+    <footer>
+        <p>MWTL Learning Platform - Personalized Learning for Everyone</p>
+    </footer>
+</body>
+</html>
